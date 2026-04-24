@@ -716,11 +716,8 @@ footer span{color:var(--pink)}
     <li><a href="#projects">Projects</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="resume.html" style="color:var(--amber)">Resume ↗</a></li>
   </ul>
-  <button class="btn-download" id="nav-dl-btn" aria-label="Download Portfolio">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-    Download CV
-  </button>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -731,6 +728,7 @@ footer span{color:var(--pink)}
   <a href="#projects" class="mob-link">Projects</a>
   <a href="#education" class="mob-link">Education</a>
   <a href="#contact" class="mob-link">Contact</a>
+  <a href="resume.html" class="mob-link" style="color:var(--amber)">Resume ↗</a>
 </div>
 
 <!-- ─── HERO ─────────────────────────────────── -->
@@ -1230,7 +1228,7 @@ const sectObs=new IntersectionObserver(entries=>{
   });
 },{rootMargin:'-40% 0px -40% 0px'});
 sections.forEach(s=>sectObs.observe(s));
-/* ─── DOWNLOAD PORTFOLIO ──────────────────────── */
+/* ─── DOWNLOAD RESUME PDF ─────────────────────── */
 function showToast(msg){
   const t=document.getElementById('dl-toast');
   document.getElementById('dl-toast-msg').textContent=msg;
@@ -1239,48 +1237,35 @@ function showToast(msg){
 }
 
 function triggerDownload(){
-  const btns=[document.getElementById('nav-dl-btn'),document.getElementById('hero-dl-btn')];
-  btns.forEach(b=>{if(b){b.classList.add('downloading');b.textContent=''}});
+  const heroBtn=document.getElementById('hero-dl-btn');
+  if(heroBtn){
+    heroBtn.classList.add('downloading');
+    heroBtn.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Downloading…`;
+  }
 
-  // Serialize the full current page HTML
-  const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
-  a.href=url;
-  a.download='Sivagiri_R_Portfolio.html';
+  a.href='resume.pdf';
+  a.download='Sivagiri_R_Resume.pdf';
+  a.target='_blank';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  showToast('Resume PDF download started!');
 
-  // Restore buttons after a moment
   setTimeout(()=>{
-    const navBtn=document.getElementById('nav-dl-btn');
-    const heroBtn=document.getElementById('hero-dl-btn');
-    if(navBtn){
-      navBtn.classList.remove('downloading');
-      navBtn.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download CV`;
-    }
     if(heroBtn){
       heroBtn.classList.remove('downloading');
       heroBtn.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download CV`;
     }
   },1500);
-
-  showToast('Portfolio downloaded as HTML file!');
 }
 
-document.getElementById('nav-dl-btn').addEventListener('click',triggerDownload);
 document.getElementById('hero-dl-btn').addEventListener('click',triggerDownload);
 
-// Re-add hover cursor for new buttons
-[document.getElementById('nav-dl-btn'),document.getElementById('hero-dl-btn')].forEach(el=>{
+[document.getElementById('hero-dl-btn')].forEach(el=>{
   if(el){
     el.addEventListener('mouseenter',()=>document.body.classList.add('cursor-hover'));
     el.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-hover'));
   }
 });
 </script>
-</body>
-</html>
